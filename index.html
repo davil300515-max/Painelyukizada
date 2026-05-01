@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAINEL YUKIZADA - AUXÍLIO DE MIRA</title>
+    <style>
+        body {
+            background-color: #000033;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #0000FF;
+            width: 350px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 255, 0.5);
+            border: 2px solid #00FFFF;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            text-shadow: 2px 2px #000;
+            margin-bottom: 20px;
+            color: #00FFFF;
+        }
+
+        .section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .section h2 {
+            font-size: 14px;
+            margin-top: 0;
+            color: #ccc;
+            text-transform: uppercase;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+        }
+
+        select {
+            background: #fff;
+            color: #000;
+        }
+
+        button {
+            background-color: #00FFFF;
+            color: #000;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 10px;
+            background: #000;
+            color: #0f0;
+            font-family: monospace;
+            border-radius: 5px;
+            font-size: 14px;
+            display: none;
+            text-align: left;
+        }
+
+        .toggle-dpi {
+            margin-top: 10px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PAINEL YUKIZADA</h1>
+
+    <div class="section">
+        <h2>Auxílio de Mira (Pavani Style)</h2>
+        <div class="checkbox-group">
+            <label><input type="checkbox"> Aimbot 90% (Smooth)</label>
+            <label><input type="checkbox"> Aimlock Head</label>
+            <label><input type="checkbox"> No Recoil Antena</label>
+            <label><input type="checkbox"> Regedit Mobile VIP</label>
+            <label><input type="checkbox"> Bypass HS</label>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Gerador de Sensi</h2>
+        <select id="player">
+            <option value="Black">Black</option>
+            <option value="Freitas">Freitas</option>
+            <option value="Nobru">Nobru</option>
+            <option value="Deusa">Deusa</option>
+            <option value="Marechal">Marechal</option>
+            <option value="Cerol">Cerol</option>
+            <option value="Phzin">Phzin</option>
+            <option value="Fantasma FF">Fantasma FF</option>
+        </select>
+
+        <div class="toggle-dpi">
+            <input type="checkbox" id="usarDpi"> 
+            <label for="usarDpi" style="margin-left: 5px;">Incluir Sugestão de DPI?</label>
+        </div>
+    </div>
+
+    <button onclick="gerarSensi()">GERAR E ATIVAR</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function gerarSensi() {
+        const player = document.getElementById('player').value;
+        const usarDpi = document.getElementById('usarDpi').checked;
+        const resDiv = document.getElementById('resultado');
+
+        // Valores base aleatórios para simular a sensi
+        const g = Math.floor(Math.random() * (100 - 85) + 85);
+        const r = Math.floor(Math.random() * (98 - 90) + 90);
+        const m2 = Math.floor(Math.random() * (100 - 80) + 80);
+        const m4 = Math.floor(Math.random() * (100 - 75) + 75);
+        const btn = Math.floor(Math.random() * (60 - 45) + 45);
+        const dpi = [440, 580, 600, 720, 800, 960][Math.floor(Math.random() * 6)];
+
+        let texto = `<b>SENSI ${player.toUpperCase()}:</b><br>`;
+        texto += `Geral: ${g}<br>`;
+        texto += `Ponto Vermelho: ${r}<br>`;
+        texto += `Mira 2x: ${m2}<br>`;
+        texto += `Mira 4x: ${m4}<br>`;
+        texto += `Botão de Tiro: ${btn}%<br>`;
+        
+        if(usarDpi) {
+            texto += `DPI: ${dpi}<br>`;
+        } else {
+            texto += `DPI: Padrão<br>`;
+        }
+
+        texto += `<br><span style="color: yellow;">Status: Funções Injetadas!</span>`;
+
+        resDiv.innerHTML = texto;
+        resDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
